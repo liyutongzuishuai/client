@@ -14,6 +14,11 @@ import com.looker.droidify.datastore.SettingsRepository
 import com.looker.droidify.datastore.model.CustomButton
 import com.looker.droidify.datastore.model.InstallerType
 import com.looker.droidify.installer.InstallManager
+import com.looker.droidify.installer.installers.dhizuku.isDhizukuAvailable
+import com.looker.droidify.installer.installers.dhizuku.isDhizukuGranted
+import com.looker.droidify.installer.installers.dhizuku.isDhizukuInstalled
+import com.looker.droidify.installer.installers.dhizuku.isDhizukuSupported
+import com.looker.droidify.installer.installers.dhizuku.requestDhizukuPermission
 import com.looker.droidify.installer.installers.isShizukuAlive
 import com.looker.droidify.installer.installers.isShizukuGranted
 import com.looker.droidify.installer.installers.isShizukuInstalled
@@ -28,6 +33,8 @@ import com.looker.droidify.utility.common.extension.asStateFlow
 import com.looker.droidify.utility.extension.combine
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
@@ -96,6 +103,22 @@ class AppDetailViewModel @Inject constructor(
         )
     }
 
+    suspend fun dhizukuState(context: Context): DhizukuState? {
+        val isSelected = settingsRepository.getInitial().installerType == InstallerType.DHIZUKU
+        if (!isSelected) return null
+        if (!isDhizukuSupported()) {
+            return DhizukuState(isNotSupported = true)
+        }
+        val isInstalled = isDhizukuInstalled(context)
+        val isAvailable = isInstalled && withContext(Dispatchers.IO) { isDhizukuAvailable(context) }
+        val isGranted = isAvailable && (isDhizukuGranted() || requestDhizukuPermission(context))
+        return DhizukuState(
+            isNotInstalled = !isInstalled,
+            isNotAlive = isInstalled && !isAvailable,
+            isNotGranted = isAvailable && !isGranted,
+        )
+    }
+
     fun setDefaultInstaller() {
         viewModelScope.launch {
             settingsRepository.setInstallerType(InstallerType.Default)
@@ -148,6 +171,16 @@ data class ShizukuState(
 ) {
     val check: Boolean
         get() = isNotInstalled || isNotAlive || isNotGranted
+}
+
+data class DhizukuState(
+    val isNotSupported: Boolean = false,
+    val isNotInstalled: Boolean = false,
+    val isNotAlive: Boolean = false,
+    val isNotGranted: Boolean = false,
+) {
+    val check: Boolean
+        get() = isNotSupported || isNotInstalled || isNotAlive || isNotGranted
 }
 
 data class AppDetailUiState(

@@ -23,6 +23,11 @@ import com.looker.droidify.datastore.model.InstallerType
 import com.looker.droidify.datastore.model.LegacyInstallerComponent
 import com.looker.droidify.datastore.model.ProxyType
 import com.looker.droidify.datastore.model.Theme
+import com.looker.droidify.installer.installers.dhizuku.isDhizukuAvailable
+import com.looker.droidify.installer.installers.dhizuku.isDhizukuGranted
+import com.looker.droidify.installer.installers.dhizuku.isDhizukuInstalled
+import com.looker.droidify.installer.installers.dhizuku.isDhizukuSupported
+import com.looker.droidify.installer.installers.dhizuku.requestDhizukuPermission
 import com.looker.droidify.installer.installers.initSui
 import com.looker.droidify.installer.installers.isMagiskGranted
 import com.looker.droidify.installer.installers.isShizukuAlive
@@ -35,8 +40,10 @@ import com.looker.droidify.work.CleanUpWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.*
 import javax.inject.Inject
 import kotlin.time.Duration
@@ -150,6 +157,7 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             when (installerType) {
                 InstallerType.SHIZUKU -> handleShizukuInstaller(context, installerType)
+                InstallerType.DHIZUKU -> handleDhizukuInstaller(context, installerType)
                 InstallerType.ROOT -> handleRootInstaller(installerType)
                 else -> settingsRepository.setInstallerType(installerType)
             }
@@ -169,6 +177,27 @@ class SettingsViewModel @Inject constructor(
             }
         } else {
             showSnackbar(R.string.shizuku_not_installed)
+        }
+    }
+
+    private suspend fun handleDhizukuInstaller(context: Context, installerType: InstallerType) {
+        if (!isDhizukuSupported()) {
+            showSnackbar(R.string.dhizuku_not_supported)
+            return
+        }
+        if (!isDhizukuInstalled(context)) {
+            showSnackbar(R.string.dhizuku_not_installed)
+            return
+        }
+        val isAvailable = withContext(Dispatchers.IO) { isDhizukuAvailable(context) }
+        if (!isAvailable) {
+            showSnackbar(R.string.dhizuku_not_alive)
+            return
+        }
+        if (isDhizukuGranted() || requestDhizukuPermission(context)) {
+            settingsRepository.setInstallerType(installerType)
+        } else {
+            showSnackbar(R.string.dhizuku_permission_denied)
         }
     }
 

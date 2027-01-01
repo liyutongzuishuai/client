@@ -18,6 +18,8 @@
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
+    <uses-sdk tools:overrideLibrary="com.rosan.dhizuku.api" />
+
     <uses-feature
         android:name="android.software.leanback"
         android:required="false" />

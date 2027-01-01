@@ -3,6 +3,8 @@ package com.looker.droidify
 import android.app.Application
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Build
+import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
@@ -41,6 +43,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.collectIndexed
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+import org.lsposed.hiddenapibypass.HiddenApiBypass
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.INFINITE
 
@@ -67,6 +70,15 @@ class Droidify : Application(), SingletonImageLoader.Factory, Configuration.Prov
 
     override fun onCreate() {
         super.onCreate()
+
+        // The Dhizuku installer needs a few hidden framework members (PackageInstaller's
+        // internal constructor, session binder and IIntentSender). Exempt them from the
+        // non-SDK interface restrictions, as done by other Dhizuku-aware installers.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            // Guarded because the bypass relies on ART internals and is unavailable in JVM tests.
+            runCatching { HiddenApiBypass.addHiddenApiExemptions("") }
+                .onFailure { Log.w("Droidify", "Unable to exempt hidden APIs", it) }
+        }
 
         val databaseUpdated = Database.init(this)
         ProductPreferences.init(this, appScope)

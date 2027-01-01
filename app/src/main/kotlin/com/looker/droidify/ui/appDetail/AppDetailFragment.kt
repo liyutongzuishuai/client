@@ -24,6 +24,7 @@ import coil3.load
 import coil3.request.allowHardware
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.looker.droidify.content.ProductPreferences
+import com.looker.droidify.installer.installers.dhizuku.launchDhizuku
 import com.looker.droidify.installer.installers.launchShizuku
 import com.looker.droidify.installer.model.InstallState
 import com.looker.droidify.installer.model.isCancellable
@@ -421,19 +422,33 @@ class AppDetailFragment() : ScreenFragment(), AppDetailAdapter.Callbacks {
                 installJob?.cancel()
                 installJob = viewLifecycleOwner.lifecycleScope.launch {
                     val shizukuState = viewModel.shizukuState(requireContext())
-                    if (shizukuState != null && shizukuState.check) {
-                        shizukuDialog(
-                            context = requireContext(),
-                            shizukuState = shizukuState,
-                            openShizuku = { launchShizuku(requireContext()) },
-                            switchInstaller = { viewModel.setDefaultInstaller() },
-                        ).show()
-                    } else {
-                        downloadConnection.startUpdate(
-                            packageName = viewModel.packageName,
-                            installedItem = installed?.installedItem,
-                            products = products,
-                        )
+                    val dhizukuState = viewModel.dhizukuState(requireContext())
+                    when {
+                        shizukuState != null && shizukuState.check -> {
+                            shizukuDialog(
+                                context = requireContext(),
+                                shizukuState = shizukuState,
+                                openShizuku = { launchShizuku(requireContext()) },
+                                switchInstaller = { viewModel.setDefaultInstaller() },
+                            ).show()
+                        }
+
+                        dhizukuState != null && dhizukuState.check -> {
+                            dhizukuDialog(
+                                context = requireContext(),
+                                dhizukuState = dhizukuState,
+                                openDhizuku = { launchDhizuku(requireContext()) },
+                                switchInstaller = { viewModel.setDefaultInstaller() },
+                            ).show()
+                        }
+
+                        else -> {
+                            downloadConnection.startUpdate(
+                                packageName = viewModel.packageName,
+                                installedItem = installed?.installedItem,
+                                products = products,
+                            )
+                        }
                     }
                 }
             }

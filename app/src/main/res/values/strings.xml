@@ -56,6 +56,15 @@
     <string name="error_shizuku_not_installed">Shizuku/Sui not installed</string>
     <string name="error_shizuku_not_installed_DESC">Shizuku/Sui isn\'t installed</string>
 
+    <string name="error_dhizuku_not_supported">Dhizuku is not supported</string>
+    <string name="error_dhizuku_not_supported_DESC">Dhizuku installer requires Android 8.0 or newer</string>
+    <string name="error_dhizuku_service_unavailable">Dhizuku service not running</string>
+    <string name="error_dhizuku_not_running_DESC">Dhizuku isn\'t active. Make sure Dhizuku is running and set up as device owner</string>
+    <string name="error_dhizuku_not_granted">No Dhizuku permission granted</string>
+    <string name="error_dhizuku_not_granted_DESC">Dhizuku permission hasn\'t been granted to Droid-ify</string>
+    <string name="error_dhizuku_not_installed">Dhizuku not installed</string>
+    <string name="error_dhizuku_not_installed_DESC">Dhizuku isn\'t installed</string>
+
     <string name="import_export">Backup and restore</string>
     <string name="import_settings_title">Import favourites and settings</string>
     <string name="import_settings_DESC">Import settings and favourites from a file</string>
@@ -112,9 +121,14 @@
     <string name="session_installer">Session installer</string>
     <string name="root_installer">Root installer</string>
     <string name="shizuku_installer">Shizuku/Sui installer</string>
+    <string name="dhizuku_installer">Dhizuku installer</string>
     <string name="shizuku_legacy_installer">Shizuku/Sui legacy installer</string>
     <string name="shizuku_not_alive">Shizuku/Sui isn\'t running</string>
     <string name="shizuku_not_installed">Shizuku/Sui isn\'t installed</string>
+    <string name="dhizuku_not_supported">Dhizuku requires Android 8.0 or newer</string>
+    <string name="dhizuku_not_installed">Dhizuku isn\'t installed</string>
+    <string name="dhizuku_not_alive">Dhizuku isn\'t active</string>
+    <string name="dhizuku_permission_denied">Dhizuku permission not granted</string>
     <string name="installed">Installed</string>
     <string name="installed_FORMAT">Installed %s</string>
     <string name="installing">Installing</string>
@@ -160,6 +174,7 @@
     <string name="only_on_wifi_with_charging">Only on Wi-Fi when charging</string>
     <string name="open_DESC_FORMAT">Open %s?</string>
     <string name="open_shizuku">Open Shizuku</string>
+    <string name="open_dhizuku">Open Dhizuku</string>
     <string name="other">Other</string>
     <string name="parsing_index_error_DESC">Couldn\'t parse the index file</string>
     <string name="password">Password</string>

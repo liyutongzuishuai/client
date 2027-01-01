@@ -168,6 +168,7 @@
     <string name="session_installer">会话安装器</string>
     <string name="root_installer">Root 安装器</string>
     <string name="shizuku_installer">Shizuku/Sui 安装器</string>
+    <string name="dhizuku_installer">Dhizuku 安装器</string>
     <plurals name="days">
         <item quantity="other">%d 天</item>
     </plurals>
@@ -195,6 +196,10 @@
     <string name="contains_nsfw">含有工作场所不宜（NSFW）的内容</string>
     <string name="shizuku_not_alive">Shizuku/Sui 未运行</string>
     <string name="shizuku_not_installed">Shizuku/Sui 未安装</string>
+    <string name="dhizuku_not_supported">Dhizuku 需要 Android 8.0 或更高版本</string>
+    <string name="dhizuku_not_installed">Dhizuku 未安装</string>
+    <string name="dhizuku_not_alive">Dhizuku 未激活</string>
+    <string name="dhizuku_permission_denied">未授予 Dhizuku 权限</string>
     <string name="special_credits">特别鸣谢</string>
     <string name="home_screen_swiping">页面滑动</string>
     <string name="home_screen_swiping_DESC">左右滑动以切换页面</string>
@@ -226,9 +231,18 @@
     <string name="error_shizuku_not_granted">缺少 Shizuku 权限</string>
     <string name="error_shizuku_not_granted_DESC">Shizuku/Sui 权限未授予</string>
     <string name="open_shizuku">打开 Shizuku</string>
+    <string name="open_dhizuku">打开 Dhizuku</string>
     <string name="label_unknown_sdk">未知 (%d)</string>
     <string name="error_shizuku_not_installed">Shizuku/Sui 未安装</string>
     <string name="error_shizuku_not_installed_DESC">Shizuku/Sui 未安装</string>
+    <string name="error_dhizuku_not_supported">不支持 Dhizuku</string>
+    <string name="error_dhizuku_not_supported_DESC">Dhizuku 安装器需要 Android 8.0 或更高版本</string>
+    <string name="error_dhizuku_service_unavailable">Dhizuku 服务未运行</string>
+    <string name="error_dhizuku_not_running_DESC">Dhizuku 未激活，请确认 Dhizuku 正在运行且已设为设备所有者</string>
+    <string name="error_dhizuku_not_granted">缺少 Dhizuku 权限</string>
+    <string name="error_dhizuku_not_granted_DESC">尚未授予 Droid-ify Dhizuku 权限</string>
+    <string name="error_dhizuku_not_installed">Dhizuku 未安装</string>
+    <string name="error_dhizuku_not_installed_DESC">Dhizuku 未安装</string>
     <string name="always_choose">始终询问</string>
     <string name="select_installer">选择安装程序</string>
     <string name="legacyInstallerComponent">传统安装组件</string>
