@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Droid-ify"
 include(":app")
+include(":hidden-api")

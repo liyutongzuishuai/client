@@ -19,3 +19,5 @@ local.properties
 /core-datastore/build/
 /app/release/
 /.kotlin/
+
+/hidden-api/build/
